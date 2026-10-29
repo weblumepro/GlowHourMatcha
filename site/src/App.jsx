@@ -691,19 +691,26 @@ function MeetUs() {
 // replace the TBA placeholders with the real details for each event.
 const EVENTS = [
   {
-    date: 'Oct 18',
-    name: 'Wellness Event with The Playground Pilates Collective',
+    date: 'Nov 08',
+    name: 'The Reset Club with The Playground Pilates Collective',
     type: 'Wellness Event',
-    time: '2pm – 4pm',
+    time: '1:30pm – 3pm',
     details:
-      'Join Glow Hour Matcha and The Playground Pilates Collective for a wellness event featuring our signature matcha and Vietnamese coffee drinks.',
+      'Join Glow Hour Matcha at The Reset Club with The Playground Pilates Collective, featuring our signature matcha and Vietnamese coffee drinks.',
   },
   {
-    date: 'Oct 24',
-    name: 'Sketch and Stretch with Move Like You Studio & Wild Flower Sketch Club',
-    time: '11am – 1pm',
+    date: 'Nov 15',
+    name: 'Community Pop Up at Oxygen Yoga & Fitness Bank St',
+    time: '10am – 1pm',
     details:
-      'Sketch and Stretch with Move Like You Studio and Wild Flower Sketch Club, featuring our signature matcha and Vietnamese coffee drinks.',
+      'A community pop-up at Oxygen Yoga & Fitness Bank St, featuring our signature matcha and Vietnamese coffee drinks.',
+  },
+  {
+    date: 'Nov 21–22',
+    name: "Community Pop Up at Letasha's Goodies",
+    time: '12pm – 5pm',
+    details:
+      "A two-day community pop-up at Letasha's Goodies, featuring our signature matcha and Vietnamese coffee drinks.",
   },
 ]
 
@@ -716,7 +723,7 @@ function eventTypeOf(name) {
 
 /* "Jul 09" → "July 09" for display; the underlying data is unchanged. */
 function displayDate(date) {
-  return date.replace(/^Jul\b/, 'July').replace(/^Sep\b/, 'September').replace(/^Oct\b/, 'October')
+  return date.replace(/^Jul\b/, 'July').replace(/^Sep\b/, 'September').replace(/^Oct\b/, 'October').replace(/^Nov\b/, 'November')
 }
 
 /* Short, factual description assembled from the event's own name when no
@@ -828,8 +835,8 @@ function Schedule() {
                       />
                     )}
                     <span
-                      className={`shrink-0 font-sans font-semibold tracking-[0.18em] text-matcha uppercase transition-all ${move} ${
-                        isOpen ? 'w-20 text-[11px]' : 'w-28 text-[13px]'
+                      className={`shrink-0 font-sans font-semibold tracking-[0.18em] whitespace-nowrap text-matcha uppercase transition-all ${move} ${
+                        isOpen ? 'w-30 text-[11px]' : 'w-36 text-[13px]'
                       }`}
                     >
                       {displayDate(event.date)}
@@ -955,7 +962,7 @@ function Schedule() {
                     aria-controls={`schedule-event-${i}`}
                     className="flex min-h-11 w-full cursor-pointer flex-wrap items-baseline gap-x-5 gap-y-1 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matcha"
                   >
-                    <span className="w-24 shrink-0 font-sans text-[12px] font-semibold tracking-[0.18em] text-matcha uppercase">
+                    <span className="min-w-24 shrink-0 font-sans text-[12px] font-semibold tracking-[0.18em] whitespace-nowrap text-matcha uppercase">
                       {displayDate(event.date)}
                     </span>
                     <span
@@ -1124,6 +1131,7 @@ const BRAND_TILES = [
   { name: 'Richcraft Rentals', slug: 'richcraft-rentals', url: 'https://richcraftrentals.com' },
   { name: 'Spoon Mii', slug: 'spoon-mii', url: 'https://www.instagram.com/spoon.mii/?hl=en' },
   { name: 'Refined Image Ottawa', slug: 'refined-image', url: 'https://www.instagram.com/refinedimageottawa/' },
+  { name: 'Oxygen Yoga & Fitness', slug: 'oxygen-yoga', url: 'https://oxygenyogaandfitness.com' },
 ]
 
 /* Shows the collab logo when /images/brands/<slug>.png exists;
@@ -1207,10 +1215,13 @@ function BrandGallery() {
                 delay={i * 60}
                 // A lone tile on the last row sits centred, one column wide.
                 // The gap is 2rem, so one column is half of two minus 1rem.
+                // A pair on the last desktop row starts in column 2 to centre.
                 className={
                   i === BRAND_TILES.length - 1 && BRAND_TILES.length % 4 === 1
                     ? 'col-span-2 mx-auto w-[calc(50%-1rem)] md:col-start-2'
-                    : undefined
+                    : i === BRAND_TILES.length - 2 && BRAND_TILES.length % 4 === 2
+                      ? 'md:col-start-2'
+                      : undefined
                 }
               />
             ))}
