@@ -691,26 +691,27 @@ function MeetUs() {
 // replace the TBA placeholders with the real details for each event.
 const EVENTS = [
   {
-    date: 'Nov 08',
-    name: 'The Reset Club with The Playground Pilates Collective',
-    type: 'Wellness Event',
-    time: '1:30pm – 3pm',
+    date: 'Dec 13',
+    name: 'Patagonia and Glow Hour Pop Up',
+    time: '11am – 5pm',
+    location: '119 York St, Ottawa',
     details:
-      'Join Glow Hour Matcha at The Reset Club with The Playground Pilates Collective, featuring our signature matcha and Vietnamese coffee drinks.',
+      'Join Glow Hour Matcha and Patagonia for a pop-up featuring our signature matcha and Vietnamese coffee drinks. Patagonia is sponsoring 30 drinks.',
   },
   {
-    date: 'Nov 15',
-    name: 'Community Pop Up at Oxygen Yoga & Fitness Bank St',
-    time: '10am – 1pm',
+    date: 'Dec 19',
+    name: 'Pop Up at Oxygen Yoga & Fitness Kanata',
+    location: '5104 Kanata Ave, Unit 1, Kanata, ON K2K 0P1',
     details:
-      'A community pop-up at Oxygen Yoga & Fitness Bank St, featuring our signature matcha and Vietnamese coffee drinks.',
+      'A pop-up at Oxygen Yoga & Fitness Kanata, featuring our signature matcha and Vietnamese coffee drinks.',
   },
   {
-    date: 'Nov 21–22',
-    name: "Community Pop Up at Letasha's Goodies",
-    time: '12pm – 5pm',
+    date: 'Dec 27–30',
+    name: 'Public Pop Up in Toronto',
+    time: '12pm – 6pm',
+    location: '1025 Pape Ave, Toronto',
     details:
-      "A two-day community pop-up at Letasha's Goodies, featuring our signature matcha and Vietnamese coffee drinks.",
+      'A four-day public pop-up in Toronto, featuring our signature matcha and Vietnamese coffee drinks.',
   },
 ]
 
@@ -723,7 +724,7 @@ function eventTypeOf(name) {
 
 /* "Jul 09" → "July 09" for display; the underlying data is unchanged. */
 function displayDate(date) {
-  return date.replace(/^Jul\b/, 'July').replace(/^Sep\b/, 'September').replace(/^Oct\b/, 'October').replace(/^Nov\b/, 'November')
+  return date.replace(/^Jul\b/, 'July').replace(/^Sep\b/, 'September').replace(/^Oct\b/, 'October').replace(/^Nov\b/, 'November').replace(/^Dec\b/, 'December')
 }
 
 /* Short, factual description assembled from the event's own name when no
@@ -1132,6 +1133,7 @@ const BRAND_TILES = [
   { name: 'Spoon Mii', slug: 'spoon-mii', url: 'https://www.instagram.com/spoon.mii/?hl=en' },
   { name: 'Refined Image Ottawa', slug: 'refined-image', url: 'https://www.instagram.com/refinedimageottawa/' },
   { name: 'Oxygen Yoga & Fitness', slug: 'oxygen-yoga', url: 'https://oxygenyogaandfitness.com' },
+  { name: 'Patagonia', slug: 'patagonia', url: 'https://www.patagonia.ca' },
 ]
 
 /* Shows the collab logo when /images/brands/<slug>.png exists;
@@ -1216,12 +1218,15 @@ function BrandGallery() {
                 // A lone tile on the last row sits centred, one column wide.
                 // The gap is 2rem, so one column is half of two minus 1rem.
                 // A pair on the last desktop row starts in column 2 to centre.
+                // With three on the last desktop row, only phones centre it.
                 className={
                   i === BRAND_TILES.length - 1 && BRAND_TILES.length % 4 === 1
                     ? 'col-span-2 mx-auto w-[calc(50%-1rem)] md:col-start-2'
-                    : i === BRAND_TILES.length - 2 && BRAND_TILES.length % 4 === 2
-                      ? 'md:col-start-2'
-                      : undefined
+                    : i === BRAND_TILES.length - 1 && BRAND_TILES.length % 4 === 3
+                      ? 'col-span-2 mx-auto w-[calc(50%-1rem)] md:col-span-1 md:mx-0 md:w-auto'
+                      : i === BRAND_TILES.length - 2 && BRAND_TILES.length % 4 === 2
+                        ? 'md:col-start-2'
+                        : undefined
                 }
               />
             ))}
