@@ -1026,24 +1026,21 @@ function Schedule() {
   )
 }
 
+// `aspect` is each card's width / height, so no artwork is ever cropped.
 const MENU = [
   {
     number: '01',
     tag: 'Matcha',
-    image: '/images/menu/matcha.jpg',
-    imageAlt: 'Matcha Signature Drinks menu card',
+    image: '/images/menu/matcha-menu.jpg',
+    imageAlt: 'Specialty Matcha menu card',
+    aspect: 1080 / 1350,
   },
   {
     number: '02',
-    tag: 'Specialty',
-    image: '/images/menu/specialty.jpg',
-    imageAlt: 'Specialty Matcha Drinks menu card',
-  },
-  {
-    number: '03',
     tag: 'Viet Coffee',
     image: '/images/menu/coffee.jpg',
     imageAlt: 'Vietnamese Iced Coffee Drinks menu card',
+    aspect: 640 / 910,
   },
 ]
 
@@ -1055,7 +1052,7 @@ function MenuCategory({ cat, delay }) {
 
   return (
     <ScrollFade enterFrom="bottom" delay={delay}>
-      <div className="relative aspect-640/910 w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden" style={{ aspectRatio: cat.aspect }}>
         {imgOk ? (
           <img
             src={cat.image}
@@ -1107,8 +1104,12 @@ function Menu() {
           </p>
         </Reveal>
 
-        {/* Three equal columns, one per category */}
-        <div className="mt-14 grid gap-14 md:grid-cols-3 md:gap-10 lg:gap-12">
+        {/* Side by side, each column as wide as its card's aspect ratio so
+            the cards come out the same height */}
+        <div
+          className="mx-auto mt-14 grid max-w-5xl gap-14 md:grid-cols-(--menu-cols) md:gap-10 lg:gap-12"
+          style={{ '--menu-cols': MENU.map((cat) => `${cat.aspect}fr`).join(' ') }}
+        >
           {MENU.map((cat, i) => (
             <MenuCategory key={cat.number} cat={cat} delay={i * 120} />
           ))}
@@ -1537,12 +1538,14 @@ function Footer({ onStory }) {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
           <div>
-            <p className="font-serif text-5xl font-light tracking-tight md:text-7xl">
-              glow hour
-              <span className="block font-serif text-xl text-matcha italic md:text-2xl">
-                matcha bar
-              </span>
-            </p>
+            <img
+              src="/images/footer-logo.jpg"
+              alt="Glow Hour Matcha & Coffee"
+              loading="lazy"
+              width={456}
+              height={214}
+              className="h-20 w-auto md:h-24"
+            />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-black/60">
               An AAPI women-owned matcha bar bringing quality, intention, and
               community to Ottawa — one cup at a time.
