@@ -1038,9 +1038,9 @@ const MENU = [
   {
     number: '02',
     tag: 'Viet Coffee',
-    image: '/images/menu/coffee.jpg',
-    imageAlt: 'Vietnamese Iced Coffee Drinks menu card',
-    aspect: 640 / 910,
+    image: '/images/menu/coffee-menu.jpg',
+    imageAlt: 'Vietnamese Coffee menu card',
+    aspect: 1080 / 1350,
   },
 ]
 
