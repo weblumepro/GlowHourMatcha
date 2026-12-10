@@ -1539,11 +1539,11 @@ function Footer({ onStory }) {
         <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
           <div>
             <img
-              src="/images/footer-logo.jpg"
+              src="/images/footer-logo.png"
               alt="Glow Hour Matcha & Coffee"
               loading="lazy"
-              width={456}
-              height={214}
+              width={453}
+              height={300}
               className="h-20 w-auto md:h-24"
             />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-black/60">
