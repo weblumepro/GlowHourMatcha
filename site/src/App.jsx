@@ -1125,7 +1125,6 @@ const BRAND_TILES = [
   { name: 'Parle Viet Fresh', slug: 'parle-viet', url: 'https://instagram.com/vietfreshcanada' },
   { name: 'Oh So Good', slug: 'oh-so-good', url: 'https://ohsogood.ca' },
   { name: "Baked at Tiffany's", slug: 'baked-at-tiffanys', url: 'https://bakedattiffanys.ca' },
-  { name: 'uOttawa Filipino Student Association', slug: 'uottawa-fsa', url: 'https://instagram.com/filsa_uo' },
   { name: 'NextDoor Ottawa Market', slug: 'nextdoor-market', url: 'https://nextdoorottawa.ca' },
   { name: 'DistillerSR', slug: 'distillersr', url: 'https://distillersr.com' },
   { name: 'KoW Connected', slug: 'kow-connected', url: 'https://kowconnected.ca' },
