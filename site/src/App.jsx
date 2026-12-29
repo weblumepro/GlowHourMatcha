@@ -689,31 +689,10 @@ function MeetUs() {
 
 // `time` and `location` show as labelled lines in the event details —
 // replace the TBA placeholders with the real details for each event.
-const EVENTS = [
-  {
-    date: 'Dec 13',
-    name: 'Patagonia and Glow Hour Pop Up',
-    time: '11am – 5pm',
-    location: '119 York St, Ottawa',
-    details:
-      'Join Glow Hour Matcha and Patagonia for a pop-up featuring our signature matcha and Vietnamese coffee drinks. Patagonia is sponsoring 30 drinks.',
-  },
-  {
-    date: 'Dec 19',
-    name: 'Pop Up at Oxygen Yoga & Fitness Kanata',
-    location: '5104 Kanata Ave, Unit 1, Kanata, ON K2K 0P1',
-    details:
-      'A pop-up at Oxygen Yoga & Fitness Kanata, featuring our signature matcha and Vietnamese coffee drinks.',
-  },
-  {
-    date: 'Dec 27–30',
-    name: 'Public Pop Up in Toronto',
-    time: '12pm – 6pm',
-    location: '1025 Pape Ave, Toronto',
-    details:
-      'A four-day public pop-up in Toronto, featuring our signature matcha and Vietnamese coffee drinks.',
-  },
-]
+// While this is empty the schedule shows NO_EVENTS_TEXT instead of a list.
+const EVENTS = []
+
+const NO_EVENTS_TEXT = 'No upcoming pop-ups right now. Check back soon for new dates.'
 
 /* Derives the display type from the event name — no invented data. */
 function eventTypeOf(name) {
@@ -810,6 +789,9 @@ function Schedule() {
             isOpen ? 'top-66 left-16 w-[34%] xl:left-24' : 'top-20 left-[52%] w-[42%]'
           }`}
         >
+          {EVENTS.length === 0 && (
+            <p className="py-3.5 font-sans text-[16px] text-black/70">{NO_EVENTS_TEXT}</p>
+          )}
           <ul>
             {EVENTS.map((event, i) => {
               const isSelected = selected === i
@@ -947,6 +929,13 @@ function Schedule() {
           </p>
         </Reveal>
 
+        {EVENTS.length === 0 && (
+          <Reveal delay={240}>
+            <p className="mt-10 py-4 font-sans text-[15px] leading-relaxed text-black/70">
+              {NO_EVENTS_TEXT}
+            </p>
+          </Reveal>
+        )}
         <ul className="mt-10">
           {EVENTS.map((event, i) => {
             const isSelected = selected === i
